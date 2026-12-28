@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- PREVIEW BUILD: noindex until Mitchell's go-live decision. Remove this line at launch. -->
-<meta name="robots" content="noindex, nofollow">
 <title>Amoreel — A Personalized Valentine's Film &amp; Love Song, Made Only for Them</title>
 <meta name="description" content="Turn your love story into a cinematic Valentine's film with an original love song written around your memories. Personalized with their name, how you met, and your inside jokes. Delivered within 24 hours. $19.99.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,10 +146,7 @@
         <p class="guarantee"><b>Our promise:</b> delivered within 24 hours of your order (2 hours with Rush) — and if we ever miss that window, the film is free. Questions? We reply within 24 hours, usually much faster.</p>
       </aside>
 
-      <!-- GO-LIVE: point this form at the production intake endpoint and wire the
-           submit button to the Stripe Payment Link (see docs/GO-LIVE-CHECKLIST.md).
-           Prep build: submission shows the launch notice instead of charging. -->
-      <form class="intake" id="intake-form" action="#order" method="post" novalidate>
+      <form class="intake" id="intake-form" action="https://formspree.io/f/xljnzjjp" method="post">
         <h3>Tell us about the two of you</h3>
         <p class="hint">Write like you'd text a friend. Short answers are perfect — we turn them into the song.</p>
         <div class="frow">
@@ -197,12 +192,12 @@
           </div>
         </div>
         <label class="consent">
-          <input type="checkbox" id="f-consent" required>
+          <input type="checkbox" id="f-consent" name="terms_consent" value="agreed" required>
           <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and I understand my story details are used only to create my film and song.</span>
         </label>
-        <button class="btn" type="submit">Continue to secure checkout — $19.99</button>
+        <button class="btn" type="submit" id="submit-btn">Continue to secure checkout — $19.99</button>
         <p class="secure-note">🔒 Secure checkout by Stripe · Apple Pay &amp; cards accepted · No account needed</p>
-        <div class="launch-note" id="launch-note">♥ <b>Preview build:</b> checkout opens the moment Amoreel launches. Your story details aren't sent or stored by this preview — and nothing is charged.</div>
+        <div class="launch-note" id="form-status" role="status" aria-live="polite"></div>
       </form>
     </div>
   </div>
@@ -262,16 +257,39 @@
 </footer>
 
 <script>
-// Preview build: intercept submit, validate lightly, show the launch notice.
-// At go-live this handler is removed and the form posts to the intake endpoint
-// + redirects to the Stripe Payment Link (see docs/GO-LIVE-CHECKLIST.md).
+// Live intake: POST the story details to the Amoreel intake endpoint
+// (Formspree), then send the buyer to the Stripe Payment Link to pay.
+var STRIPE_BASE_LINK = 'https://buy.stripe.com/4gM6oIehF3qybLwexb9bO0a';
 document.getElementById('intake-form').addEventListener('submit', function (e) {
   e.preventDefault();
   var form = e.target;
   if (!form.checkValidity()) { form.reportValidity(); return; }
-  var note = document.getElementById('launch-note');
-  note.style.display = 'block';
-  note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  var status = document.getElementById('form-status');
+  var btn = document.getElementById('submit-btn');
+  var data = new FormData(form);
+  // Capture the optional add-on interest shown in the price card (ops note;
+  // the add-ons themselves are offered again after checkout on thanks.html).
+  data.append('addon_photos_interest', document.getElementById('addon-photos').checked ? 'yes' : 'no');
+  data.append('addon_rush_interest', document.getElementById('addon-rush').checked ? 'yes' : 'no');
+  btn.disabled = true;
+  btn.textContent = 'Sending your story…';
+  status.style.display = 'block';
+  status.textContent = '♥ One moment — saving your story, then off to secure checkout…';
+  fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+    .then(function (resp) {
+      if (resp.ok) {
+        status.textContent = '♥ Got it! Taking you to secure checkout…';
+        window.location.href = STRIPE_BASE_LINK;
+      } else {
+        return resp.json().then(function () { throw new Error('intake rejected'); });
+      }
+    })
+    .catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Continue to secure checkout — $19.99';
+      status.textContent = '♥ Hmm — your story didn\'t send. Check your connection and try once more; nothing was charged.';
+      status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 });
 </script>
 </body>
