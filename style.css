@@ -49,6 +49,7 @@ header.site{
 }
 .btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(122,30,46,.55)}
 .btn.small{padding:10px 22px;font-size:15px}
+.nav-links a.btn{color:#fff}
 .btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine);box-shadow:none}
 
 /* hero */
