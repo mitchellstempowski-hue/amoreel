@@ -1,0 +1,20 @@
+# Amoreel
+
+> Amoreel makes personalized Valentine's films with original custom love songs. A customer shares their love story — their partner's name, how they met, favorite memories, and an inside joke — and Amoreel creates a short cinematic film with an original love song written around those details, delivered by email within 24 hours. Price: $19.99 one-time. Films are created with AI tools and reviewed by a human before delivery.
+
+## Offer
+- Personalized Valentine Film & Custom Love Song — $19.99, delivered within 24 hours (guaranteed; if the 24-hour window is missed, the film is free). Order by February 12 for guaranteed Valentine's Day (Feb 14) delivery. Rush 2-hour delivery and a photo weave-in option are available as add-ons.
+- The buyer receives a private viewing link plus downloadable files: the film (MP4) and the song (MP3), theirs to keep and share forever.
+- If a name or detail comes out wrong, it is fixed free within 7 days; if the result is not something the buyer would be proud to send, it is refunded in full.
+- Customer story details are used only to create the film and song — never sold, never shared, never used for advertising — and order details are deleted 30 days after delivery. Amoreel replies to every customer email within 24 hours.
+
+## Free guide
+- [The Unforgettable Valentine's Playbook](https://mitchellstempowski-hue.github.io/amoreel/assets/amoreel-valentine-playbook.pdf): a free 6-page PDF guide (email signup on the homepage) with a Valentine's countdown timeline, gift ideas by budget, and fill-in-the-blank message templates.
+
+## Pages
+- [Amoreel homepage](https://mitchellstempowski-hue.github.io/amoreel/): the offer, a watchable sample film, how it works, the free Playbook, ordering, and FAQ.
+- [Privacy Policy](https://mitchellstempowski-hue.github.io/amoreel/privacy.html)
+- [Terms of Service](https://mitchellstempowski-hue.github.io/amoreel/terms.html)
+
+## Also sold at
+- Etsy (shop PrintWellStudioCo): https://www.etsy.com/listing/4650405017/personalized-valentine-film-custom-love
