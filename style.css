@@ -231,3 +231,12 @@ footer p{font-size:14.5px;max-width:420px;margin-top:10px}
   form.intake{padding:24px 20px}
   .trust .wrap{gap:8px}
 }
+
+/* Lead magnet (guide) section */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start;margin-top:26px}
+.guide-points>div{display:flex;gap:12px;margin-bottom:18px}
+.guide-points p{color:var(--muted);font-size:16px;line-height:1.55}
+.guide-points p b{color:inherit}
+.guide-note{font-size:14px;color:var(--muted);border-top:1px solid #f0d9e2;padding-top:14px}
+.guide-form .guide-dl{width:100%;justify-content:center;margin-top:6px}
+@media (max-width:760px){.guide-grid{grid-template-columns:1fr}}

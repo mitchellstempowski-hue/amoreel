@@ -24,6 +24,7 @@
     <nav class="nav-links">
       <a href="#sample">Watch a sample</a>
       <a href="#how">How it works</a>
+      <a href="#guide">Free guide</a>
       <a href="#faq">FAQ</a>
       <a class="btn small" href="#order">Create theirs — $19.99</a>
     </nav>
@@ -116,6 +117,66 @@
     </div>
   </div>
 </section>
+
+<!-- FREE GUIDE / LEAD MAGNET -->
+<section class="block" id="guide" style="padding-top:20px">
+  <div class="wrap">
+    <p class="kicker">Free guide</p>
+    <h2 class="title">The Unforgettable Valentine's Playbook</h2>
+    <p class="sub">The timeline, gift ideas at every budget, and the exact words to write in the card — free. The one thing a guide can't do? Sing their name. That's the film.</p>
+    <div class="guide-grid">
+      <div class="guide-points">
+        <div><span class="ic">♥</span><p><b>The countdown plan</b> — what to do this week, by Feb 1, Feb 7–10, Feb 13, and the day itself.</p></div>
+        <div><span class="ic">✦</span><p><b>Ideas by budget</b> — unforgettable under $25, in the $25–$75 sweet spot, and going big without going generic.</p></div>
+        <div><span class="ic">♫</span><p><b>Steal-these templates</b> — romantic, playful, and long-distance messages with the blanks ready for your story.</p></div>
+        <p class="guide-note">6 pages · PDF · Free forever. We reply to every email within 24 hours.</p>
+      </div>
+      <form class="intake guide-form" id="guide-form" action="https://formspree.io/f/xgayqojo" method="post">
+        <h3>Get the free Playbook</h3>
+        <p class="hint">Tell us where to send it — your download unlocks right here, and we'll email you a copy too.</p>
+        <div class="field">
+          <label for="g-email">Your email</label>
+          <input id="g-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <input type="hidden" name="source" value="amoreel-valentine-playbook">
+        <button class="btn" type="submit" id="guide-btn">Send me the free guide</button>
+        <div class="launch-note" id="guide-status" role="status" aria-live="polite"></div>
+        <div id="guide-download" hidden>
+          <a class="btn guide-dl" href="assets/amoreel-valentine-playbook.pdf" download>Download the Playbook (PDF)</a>
+          <p class="hint" style="margin-top:10px">It's yours. The last page shows the one gift the guide can't print — a film that sings their name.</p>
+        </div>
+        <p class="hint" style="margin-top:12px">No spam, ever. Unsubscribe anytime. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var form = document.getElementById('guide-form');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = document.getElementById('guide-btn');
+    var status = document.getElementById('guide-status');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function(r){
+        if(r.ok){
+          status.textContent = 'You\'re in — your Playbook is ready below.';
+          document.getElementById('guide-download').hidden = false;
+          btn.textContent = 'Sent ♥';
+        } else {
+          status.textContent = 'Something hiccuped — try again, or email us and we\'ll send it within 24 hours.';
+          btn.disabled = false; btn.textContent = 'Send me the free guide';
+        }
+      })
+      .catch(function(){
+        status.textContent = 'Something hiccuped — try again, or email us and we\'ll send it within 24 hours.';
+        btn.disabled = false; btn.textContent = 'Send me the free guide';
+      });
+  });
+})();
+</script>
 
 <!-- ORDER -->
 <section class="block order" id="order">
